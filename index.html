@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABDL Watch</title>
+<style>
+:root{--ink:#2b2926;--muted:#57534e;--paper:#f6f3ee;--line:#d8d2c4;--red:#b3261e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,'Times New Roman',serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 0;text-align:center}
+.masthead{font-size:44px;letter-spacing:1px;margin:0}
+.tagline{color:var(--muted);font-style:italic;margin:6px 0 14px;font-size:15px}
+.dbl{border-top:3px double var(--ink);border-bottom:1px solid var(--line);height:6px}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+.updated{color:var(--muted);font-size:13px;text-align:center;padding:8px 0 0;font-style:italic}
+.searchbar{display:flex;gap:10px;justify-content:center;padding:16px 0}
+input[type=text]{padding:9px 12px;border:1px solid var(--line);background:#fff;font:15px Georgia,serif;width:280px}
+h2{font-size:26px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:34px 0 4px}
+section{margin-bottom:10px}
+ul.rows{list-style:none;margin:0;padding:0}
+ul.rows li{padding:12px 2px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+ul.rows .t{font-weight:bold;font-size:17px}
+ul.rows a{color:var(--ink)}
+.price{color:var(--red);font-weight:bold}
+.note{color:var(--muted);font-size:14px}
+.badge{border:1px solid var(--line);padding:1px 7px;font-size:12px;color:var(--muted);background:#fff}
+.watchbtn{background:transparent;border:1px solid var(--ink);color:var(--ink);padding:2px 10px;font:13px Georgia,serif;cursor:pointer}
+.watchbtn.on{background:var(--ink);color:var(--paper)}
+.watchcard{border:1px solid var(--ink);padding:14px;margin:18px 0;background:#fffdf8;display:none}
+.watchcard.show{display:block}
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.store{border:1px solid var(--line);background:#fffdf8;padding:14px}
+.store b{font-size:17px}
+.store p{margin:6px 0 0;color:var(--muted);font-size:14px}
+footer{margin-top:40px;padding:18px 0 40px;border-top:3px double var(--ink);color:var(--muted);font-size:13px;text-align:center}
+.count{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="masthead">ABDL Watch</div>
+  <div class="tagline">printed diapers, singles &amp; gear &mdash; prices and stock, watched for Richard</div>
+  <div class="dbl"></div>
+</header>
+<nav>
+  <a href="#prices">Prices right now</a>
+  <a href="#deals">Deals &amp; codes</a>
+  <a href="#stores">Stores</a>
+  <a href="#how">How this works</a>
+</nav>
+<div class="updated">last updated Wed, Nov 25, 2026 &middot; prices read live from each store this morning &middot; refreshed Tue/Fri with the deal watch</div>
+
+<div class="watchcard" id="watchcard">
+  <b>Your watchlist</b> <span class="count" id="watchcount"></span>
+  <ul class="rows" id="watchlist"></ul>
+</div>
+
+<div class="searchbar">
+  <input type="text" id="q" placeholder="search this page...">
+</div>
+
+<section id="prices">
+<h2>Prices right now</h2>
+<p class="note">NorthShore reads taken Nov 25 from their ABDL catalog page. Singles pricing is ABdlr's per-diaper program, the cheap way to try a print without buying a case.</p>
+<ul class="rows" id="pricerows">
+  <li><span class="t"><a href="https://www.northshorecare.com/adult-diapers/adult-diapers-with-tabs/northshore-pack-pals-12-hour-printed-adult-diapers">Pack Pals printed tab-diapers</a></span> <span class="price">from $15.50</span> <span class="badge">new</span> <span class="note">4.8 stars, 138 reviews, NorthShore house brand</span> <button class="watchbtn" data-name="Pack Pals printed tab-diapers">watch</button></li>
+  <li><span class="t"><a href="https://www.northshorecare.com/adult-diapers/adult-diapers-with-tabs/kiddo-clothlike-adult-diapers">Kiddo cloth-like printed tab-diapers</a></span> <span class="price">from $19.99</span> <span class="note">4.6 stars, 113 reviews, NorthShore</span> <button class="watchbtn" data-name="Kiddo cloth-like printed tab-diapers">watch</button></li>
+  <li><span class="t"><a href="https://www.abdlr.com/">Singles program (per-diaper)</a></span> <span class="price">$3 to $6 each</span> <span class="note">ABdlr: Tykables singles $3&ndash;6, NorthShore $4&ndash;6, Rearz &amp; InControl $5&ndash;6, Crinklz $6</span> <button class="watchbtn" data-name="ABdlr singles program">watch</button></li>
+  <li><span class="t"><a href="https://www.northshorecare.com/incontinence-products/northshore-merch/abdl-zip-hoodie">ABDL zip hoodie</a></span> <span class="price">from $39.99</span> <span class="note">NorthShore merch</span> <button class="watchbtn" data-name="ABDL zip hoodie">watch</button></li>
+  <li><span class="t"><a href="https://www.northshorecare.com/incontinence-products/northshore-merch/the-pack-diaper-panel-stickers">The PACK diaper panel stickers</a></span> <span class="price">from $12.99</span> <span class="note">also NorthShore brand stickers at the same price</span> <button class="watchbtn" data-name="The PACK diaper panel stickers">watch</button></li>
+  <li><span class="t"><a href="https://www.northshorecare.com/incontinence-products/northshore-merch/northshore-drawstring-bags">NorthShore drawstring bags</a></span> <span class="price">from $14.99</span> <span class="note">4.7 stars</span> <button class="watchbtn" data-name="NorthShore drawstring bags">watch</button></li>
+  <li><span class="t"><a href="https://www.northshorecare.com/incontinence-products/northshore-merch/pack-hats">The PACK hats</a></span> <span class="price">from $29.99</span> <span class="note">NorthShore merch</span> <button class="watchbtn" data-name="The PACK hats">watch</button></li>
+  <li><span class="t"><a href="https://us.rearz.com/diapers/disposables/">Rearz printed disposables</a></span> <span class="price">see store</span> <span class="note">Lil' Monsters v3.0 and more, super-absorbent line</span> <button class="watchbtn" data-name="Rearz printed disposables">watch</button></li>
+</ul>
+<div class="count" id="pricecount"></div>
+</section>
+
+<section id="deals">
+<h2>Deals &amp; codes</h2>
+<ul class="rows">
+  <li><span class="t">NorthShore first order</span> <span class="price">10% off</span> <span class="note">code FIRST10, verified live on their site Nov 25</span></li>
+  <li><span class="t"><a href="https://www.healthwick.com/collections/clearance">Healthwick clearance</a></span> <span class="price">sale prices</span> <span class="note">clearance section carries top and niche brands</span></li>
+  <li><span class="t"><a href="https://www.northshorecare.com/about-northshore/promotions">NorthShore current promotions</a></span> <span class="price">see page</span> <span class="note">their promo page lists what's running this week</span></li>
+</ul>
+</section>
+
+<section id="stores">
+<h2>Stores to watch</h2>
+<div class="stores">
+  <div class="store"><b><a href="https://www.northshorecare.com/shop-for/abdl-diapers-and-supplies">NorthShore</a></b><p>Biggest US ABDL catalog: printed tab-diapers (Pack Pals, Kiddo), 12 products on the ABDL page, discreet shipping, auto-ship discount.</p></div>
+  <div class="store"><b><a href="https://us.rearz.com/">Rearz USA</a></b><p>Printed disposables and cloth, plus ABDL clothing and accessories. Ships worldwide.</p></div>
+  <div class="store"><b><a href="https://tykables.com/">Tykables</a></b><p>Own-brand printed diapers (Cammies line), clothing and accessories.</p></div>
+  <div class="store"><b><a href="https://www.healthwick.com/collections/abdl">Healthwick</a></b><p>Multi-brand shop (NorthShore, Rearz, Tranquility, Tykables and more) with a standing clearance section.</p></div>
+  <div class="store"><b><a href="https://www.abdlr.com/">ABdlr</a></b><p>Colorado ABDL retailer known for the singles program: one diaper of many brands, $3&ndash;6 each.</p></div>
+  <div class="store"><b><a href="https://piddlepalz.com/">Piddle Palz</a></b><p>Smaller boutique: printed diapers (Cammies, Rearz Lil' Monsters), clothing, littlespace wear.</p></div>
+</div>
+</section>
+
+<section id="how">
+<h2>How this works</h2>
+<p>This page tracks prices and stock across the ABDL stores above the same way the deal-watch page tracks Lowe's and Dollar General: I read each store Tue/Fri, update this list when something moves, and keep the old prices in the history. Hit <b>watch</b> on anything and it goes to your watchlist, saved in this browser.</p>
+</section>
+
+<footer>abdl watch &middot; a richard siebert site &middot; prices change often, check the store page before you buy</footer>
+</div>
+<script>
+var q=document.getElementById('q');
+var rows=document.querySelectorAll('#pricerows li');
+q.addEventListener('input',function(){var v=q.value.toLowerCase();rows.forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(v)>-1?'':'none';});});
+var KEY='abdlwatch';
+function wl(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(l){localStorage.setItem(KEY,JSON.stringify(l))}
+function render(){
+  var l=wl();var card=document.getElementById('watchcard');
+  card.className=l.length?'watchcard show':'watchcard';
+  document.getElementById('watchcount').textContent=l.length?('('+l.length+')'):'';
+  var ul=document.getElementById('watchlist');ul.innerHTML='';
+  l.forEach(function(n){var li=document.createElement('li');li.innerHTML='<span class="t">'+n+'</span>';var b=document.createElement('button');b.className='watchbtn on';b.textContent='unwatch';b.onclick=function(){save(wl().filter(function(x){return x!==n}));render();paint();};li.appendChild(b);ul.appendChild(li);});
+  document.querySelectorAll('.watchbtn').forEach(function(b){if(b.dataset.name)paintOne(b);});
+}
+function paintOne(b){b.textContent=wl().indexOf(b.dataset.name)>-1?'watching':'watch';b.className='watchbtn'+(wl().indexOf(b.dataset.name)>-1?' on':'');}
+function paint(){document.querySelectorAll('.watchbtn').forEach(function(b){if(b.dataset.name)paintOne(b);});}
+document.querySelectorAll('.watchbtn').forEach(function(b){b.addEventListener('click',function(){var l=wl(),i=l.indexOf(b.dataset.name);if(i>-1){l.splice(i,1)}else{l.push(b.dataset.name)}save(l);render();paint();});});
+render();paint();
+</script>
+</body>
+</html>
